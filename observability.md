@@ -5,9 +5,9 @@ The five pillars are implemented as concrete artifacts, not aspirations.
 | Pillar | Implementation | Artifact / command |
 |---|---|---|
 | **Monitor** | freshness + health checks, weekly sync, version-drift issues | `ruststack status`, `status --fail-on-stale`, `doctor`, `sync.yml` |
-| **Measure** | one JSONL line per command run | `.ruststack/metrics.jsonl` |
+| **Measure** | one JSONL line per command run, aggregated on demand | `.ruststack/metrics.jsonl`, `ruststack metrics` |
 | **Trace** | `tracing` spans and events | stderr, `RUSTSTACK_LOG=debug` |
-| **Observe** | stable JSON reports + provenance + deterministic retrieval | `--json`, `references/INDEX.md`, `.ruststack/lock.json`, `ruststack search`, `ruststack route` |
+| **Observe** | stable JSON reports + provenance + deterministic retrieval | `--json`, `references/INDEX.md`, `.ruststack/lock.json`, `ruststack search`, `ruststack route`, `ruststack verify` |
 | **Test** | unit, integration, golden evals, lint, injection scan, CI gate | `cargo test`, `ruststack eval`, `ruststack lint`, `ruststack scan --strict`, `index --check`, `scripts/quality-gate.sh` |
 
 ## Measure: metrics schema
@@ -54,7 +54,7 @@ the integration test suite, so field drift breaks CI.
 | Frontmatter parser | `frontmatter.rs` unit tests | 4 |
 | Config registry | `config.rs` unit tests | 2 |
 | Project discovery | `project.rs` unit tests | 2 |
-| Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 7 |
+| Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 9 |
 | Index determinism | `index.rs` unit tests | 4 |
 | Install plans | `install.rs` unit tests | 6 |
 | Status/doctor | `status.rs` unit tests | 2 |
@@ -65,11 +65,12 @@ the integration test suite, so field drift breaks CI.
 | Deterministic routing | `route.rs` unit tests | 3 |
 | Knowledge search | `search.rs` unit tests | 3 |
 | Injection scan | `scan.rs` unit tests | 2 |
+| Lockfile verification | `verify.rs` unit tests | 3 |
 | Contract validation | `validate.rs` unit tests | 2 |
-| Metrics | `metrics.rs` unit tests | 1 |
+| Metrics | `metrics.rs` unit tests | 2 |
 | CLI end-to-end | `tests/cli.rs` | 6 |
 
-Total: **59 tests** (53 unit + 6 integration).
+Total: **65 tests** (59 unit + 6 integration).
 
 ## Operating checklist
 
@@ -79,6 +80,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 cargo run -p ruststack -- validate
 cargo run -p ruststack -- index --check
+cargo run -p ruststack -- verify
 cargo run -p ruststack -- eval
 cargo run -p ruststack -- lint
 cargo run -p ruststack -- scan --strict

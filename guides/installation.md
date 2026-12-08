@@ -46,6 +46,10 @@ By default the snapshot is not copied. Add `--with-references` to place it at
 `<dest>/references/` (the same relative path the skills expect). This keeps
 normal installs small while allowing fully self-contained bundles.
 
+Every install also writes `.rust-super-skills/manifest.json` with the pack
+version, the selected targets and whether references were included.
+`install --check` verifies it like any other installed file.
+
 ## Global vs project-local
 
 | CLI | Project-local (default `--dest .`) | Global (example) |

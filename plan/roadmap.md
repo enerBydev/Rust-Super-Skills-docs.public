@@ -9,7 +9,7 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan + observability | 59 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan/verify/metrics + observability | 65 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
@@ -31,6 +31,11 @@ Derived from the isolated sandbox test and review of the living pipeline:
   for API details.
 - Multi-agent validation: 5/5 OpenCode probes routed correctly, Codex routed
   correctly, injection probe rejected the payload.
+- HTTP retries with exponential backoff and per-request timeouts.
+- `ruststack verify` re-hashes the snapshot against the lockfile (CI gate).
+- `ruststack metrics` aggregates runs and latency percentiles.
+- Install manifest with pack version and targets.
+- CI matrix across Linux, macOS and Windows with LF normalization.
 
 ## Next (v0.2 candidates)
 

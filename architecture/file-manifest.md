@@ -29,6 +29,7 @@ covered by their module tests.
 | `Cargo.lock` | build | Reproducible dependency resolution (committed: binaries) | `cargo build --locked` |
 | `rust-toolchain.toml` | build | Stable channel + rustfmt/clippy | `rustup show`, CI uses stable |
 | `.editorconfig` | config | Whitespace/charset baseline (2 spaces, 4 for Rust) | `cargo fmt --check` agrees for Rust |
+| `.gitattributes` | config | Forces LF on every platform so hashes/index match | Windows CI + `index --check` |
 | `.gitignore` | config | Excludes build, fetch cache, metrics, local feedback | `git status --ignored` |
 | `.gitmodules` | config | Submodule URLs: public docs (HTTPS), internal docs (SSH) | `git submodule status` |
 | `.github/workflows/ci.yml` | CI | Gate on push/PR: fmt, clippy, test, validate, index, eval, doctor | Runs the same steps as `scripts/quality-gate.sh` |
@@ -81,7 +82,7 @@ covered by their module tests.
 | `src/project.rs` | code | Pack discovery by `SKILL.md` + `sources/sources.toml` | 2 unit tests |
 | `src/frontmatter.rs` | code | Dependency-free YAML-subset parser for skill metadata | 4 unit tests |
 | `src/validate.rs` | code | Contract checks: sources, skills, router, adapters, evals | Unit-covered through fixtures; real-pack integration test |
-| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), atomic staging, hashing, lockfile, injectable transport | 6 unit tests (fake HTTP, local git) |
+| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries with backoff, atomic staging, hashing, lockfile, injectable transport | 9 unit tests (fake HTTP, local git, retry) |
 | `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt` generation, tree stats | 3 unit tests + `index --check` integration |
 | `src/install.rs` | code | Target expansion, portable + native skill trees, plan de-duplication, write/check/force semantics | 6 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
@@ -93,7 +94,8 @@ covered by their module tests.
 | `src/versions.rs` | code | Compatibility-line drift between lockfiles | 3 unit tests + `version-drift` command |
 | `src/eval.rs` | code | Golden-case execution and domain snapshot term search | 3 unit tests + real-pack eval |
 | `src/observability.rs` | code | Tracing subscriber (stderr, env filter, ANSI only on TTY) | Exercised by every CLI run |
-| `src/metrics.rs` | code | JSONL run metrics + latest-run reader | 1 unit test |
+| `src/metrics.rs` | code | JSONL run metrics, latest-run reader, per-command aggregates (p50/p95) | 2 unit tests |
+| `src/verify.rs` | code | Re-hashes the snapshot against the lockfile | 3 unit tests + `verify` gate |
 | `src/test_support.rs` | code (cfg(test)) | Shared temporary-pack fixture | Compiled only for tests |
 | `tests/cli.rs` | test | End-to-end binary tests (real pack + broken pack) | `cargo test --workspace` |
 
@@ -114,9 +116,10 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 53 unit + 6 integration tests |
+| `cargo test --workspace` | 59 unit + 6 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
+| `ruststack verify` | snapshot files match the lockfile hashes |
 | `ruststack eval` | routing metadata and reference coverage |
 | `ruststack lint` | authored Markdown links resolve, code fences balanced, Rust snippets parse |
 | `ruststack scan --strict` | no prompt-injection markers in the knowledge snapshot |

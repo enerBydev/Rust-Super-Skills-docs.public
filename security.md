@@ -21,8 +21,10 @@ instructions. Mitigations:
 3. Synchronization opens a PR; a human reviews the diff before merge.
 4. `ruststack scan --strict` flags high-risk injection markers in the snapshot
    during CI (heuristic warning, not a guarantee).
-5. No downloaded code is executed by the pipeline.
-6. Provenance (hash, date, URL) is recorded in the lockfile for auditing.
+5. `ruststack verify` re-hashes the snapshot against the committed lockfile, so
+   manual edits or corruption fail CI.
+6. No downloaded code is executed by the pipeline.
+7. Provenance (hash, date, URL) is recorded in the lockfile for auditing.
 
 ## Secrets
 

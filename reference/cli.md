@@ -31,8 +31,9 @@ Exit `1` if any error is reported.
 
 Ingests selected sources (all enabled by default), updates
 `.ruststack/lock.json`, and writes `references/<domain>/<id>/`.
-`--report` appends a Markdown summary to a file (used for `SYNC_LOG.md`) only
-when something was fetched or failed.
+HTTP requests use a 30 s timeout and up to 3 attempts with exponential
+backoff. `--report` appends a Markdown summary to a file (used for
+`SYNC_LOG.md`) only when something was fetched or failed.
 Exit `1` if any source failed and `--allow-partial` is absent.
 
 ### `index [--check]`
@@ -98,6 +99,16 @@ previous instructions`, `reveal your system prompt`, ...). Advisory by
 default; `--strict` exits `1` when a high-risk marker is found. It is a
 warning system, not a guarantee: human review of sync PRs remains the control.
 
+### `metrics`
+
+Aggregates `.ruststack/metrics.jsonl` per command: runs, errors, total and
+average milliseconds, p50 and p95. Pure local observability.
+
+### `verify`
+
+Re-hashes the knowledge snapshot and compares it with `.ruststack/lock.json`
+(manual edits, corruption, missing files). Exit `1` on any issue.
+
 ### `eval`
 
 Runs `evals/golden.toml`: skill file exists, expected trigger substrings are
@@ -117,6 +128,7 @@ exists. Exit `1` on failed cases.
 Every command with `--json` emits a single JSON document: `ValidateReport`,
 `FetchReport`, `IndexReport`, `InstallReport`, `StatusReport`, `DoctorReport`,
 `EvalReport`, `LintReport`, `VersionDriftReport`, `SearchReport`,
-`RouteReport`, `ScanReport` or `{"recorded": "<path>"}`.
+`RouteReport`, `ScanReport`, `VerifyReport`, `CommandStats` or
+`{"recorded": "<path>"}`.
 Field names are stable and covered by integration tests (`status --json` is
 parsed in `tests/cli.rs`).
