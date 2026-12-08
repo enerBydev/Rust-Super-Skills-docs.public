@@ -1,0 +1,84 @@
+# `ruststack` CLI Reference
+
+Binary: `tools/ruststack` (workspace member). Build with
+`cargo build -p ruststack`; run with `cargo run -p ruststack -- <args>`.
+
+```text
+ruststack [--root <path>] [--json] <command>
+```
+
+Global options:
+
+| Option | Meaning |
+|---|---|
+| `--root <path>` | Project root. Default: nearest ancestor containing `SKILL.md` and `sources/sources.toml` |
+| `--json` | Machine-readable report on stdout (logs stay on stderr) |
+| `--help`, `--version` | Usage / version |
+
+Environment: `RUSTSTACK_LOG` sets the tracing filter (`error`, `warn`,
+`info` default, `debug`, `trace`, or a full `EnvFilter` directive such as
+`ruststack=debug`).
+
+## Commands
+
+### `validate`
+
+Checks `sources.toml` semantics, every `skills/*/SKILL.md` frontmatter, the
+router, cross-references, required adapter templates and golden cases.
+Exit `1` if any error is reported.
+
+### `fetch [--source <id>]... [--dry-run] [--offline] [--allow-partial]`
+
+Ingests selected sources (all enabled by default), updates
+`.ruststack/lock.json`, and writes `references/<domain>/<id>/`.
+Exit `1` if any source failed and `--allow-partial` is absent.
+
+### `index [--check]`
+
+Writes `references/INDEX.md` and `references/llms.txt`. With `--check`, writes
+nothing and exits `1` when the committed files are stale.
+
+### `install [--target <t>]... [--dest <path>] [--force] [--check] [--with-references]`
+
+Materializes skills and adapters. Targets: `all`, `opencode`, `claude`,
+`codex`, `gemini`, `cursor`, `copilot` (default `all`). `--dest` defaults to
+the project root. `--check` verifies without writing. `--force` overwrites
+differences. Exit `1` on conflicts or missing files.
+
+### `status [--fail-on-stale]`
+
+Prints declared sources, fetch dates, age, staleness, sizes, crate versions,
+skills count, docs submodule presence, inbox size and the last metrics entry.
+`--fail-on-stale` exits `1` when any source exceeds `stale_after_days`.
+
+### `doctor`
+
+Environment and structure checks (`git`, `cargo`, contract, references,
+lockfile, freshness, docs submodules, inbox). Exit `1` only on failed checks;
+warnings do not fail.
+
+### `feedback <message> [--kind gap|outdated|idea|bug]`
+
+Appends a timestamped JSONL entry to `inbox/feedback.jsonl`. Exit `1` on an
+unknown kind or an empty message.
+
+### `eval`
+
+Runs `evals/golden.toml`: skill file exists, expected trigger substrings are
+in the frontmatter, and expected terms appear in the domain snapshot when one
+exists. Exit `1` on failed cases.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Success (warnings allowed) |
+| `1` | Contract violation, failed source/case/check, conflicts, stale index |
+| `2` | CLI usage error (clap) |
+
+## JSON reports
+
+Every command with `--json` emits a single JSON document: `ValidateReport`,
+`FetchReport`, `IndexReport`, `InstallReport`, `StatusReport`, `DoctorReport`,
+`EvalReport` or `{"recorded": "<path>"}`. Field names are stable and covered by
+integration tests (`status --json` is parsed in `tests/cli.rs`).
