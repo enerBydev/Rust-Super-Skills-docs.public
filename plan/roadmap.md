@@ -9,7 +9,7 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan + observability | 58 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan + observability | 59 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
@@ -27,6 +27,10 @@ Derived from the isolated sandbox test and review of the living pipeline:
   say (previously `<dest>/rust-super-skills-references/`).
 - Router clarifies that `requires` is prerequisite knowledge, not transitive
   loading (the two-skill budget still holds).
+- Dioxus full-text source (`llms-full.txt`) after agents had to leave the pack
+  for API details.
+- Multi-agent validation: 5/5 OpenCode probes routed correctly, Codex routed
+  correctly, injection probe rejected the payload.
 
 ## Next (v0.2 candidates)
 

@@ -14,16 +14,22 @@ ruststack install --target <all|opencode|claude|codex|gemini|cursor|copilot> \
 - Exit code `1` when conflicts or missing files are reported (in `--check`) or
   when a conflict is not forced.
 
+Independently of the target, every install writes the **portable tree**
+`.rust-super-skills/skills/<skill>/SKILL.md`, which is what all adapters point
+to. OpenCode and Claude Code additionally get their native skill directories
+(`.opencode/skills/`, `.claude/skills/`). This is what makes a Codex-only or
+Gemini-only install self-sufficient.
+
 ## What each target writes
 
 | Target | Skill files | Adapter |
 |---|---|---|
-| `opencode` | `.opencode/skills/<skill>/SKILL.md` | `AGENTS.md` + `.opencode/command/rust-sync.md` |
-| `claude` | `.claude/skills/<skill>/SKILL.md` | `CLAUDE.md` + `.claude/commands/rust-sync.md` |
-| `codex` | — | `AGENTS.md` |
-| `gemini` | — | `GEMINI.md` |
-| `cursor` | — | `.cursor/rules/rust-super-skills.mdc` |
-| `copilot` | — | `.github/copilot-instructions.md` |
+| `opencode` | `.opencode/skills/<skill>/SKILL.md` + portable tree | `AGENTS.md` + `.opencode/command/rust-sync.md` |
+| `claude` | `.claude/skills/<skill>/SKILL.md` + portable tree | `CLAUDE.md` + `.claude/commands/rust-sync.md` |
+| `codex` | portable tree | `AGENTS.md` |
+| `gemini` | portable tree | `GEMINI.md` |
+| `cursor` | portable tree | `.cursor/rules/rust-super-skills.mdc` |
+| `copilot` | portable tree | `.github/copilot-instructions.md` |
 
 `<skill>` includes the router (`rust-super-skills`) and every domain skill
 (`rust-core`, `rust-async`, `rust-web`, `dioxus`, `rust-data`, `rust-tooling`).

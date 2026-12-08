@@ -83,7 +83,7 @@ covered by their module tests.
 | `src/validate.rs` | code | Contract checks: sources, skills, router, adapters, evals | Unit-covered through fixtures; real-pack integration test |
 | `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), atomic staging, hashing, lockfile, injectable transport | 6 unit tests (fake HTTP, local git) |
 | `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt` generation, tree stats | 3 unit tests + `index --check` integration |
-| `src/install.rs` | code | Target expansion, plan de-duplication, write/check/force semantics | 5 unit tests + install integration |
+| `src/install.rs` | code | Target expansion, portable + native skill trees, plan de-duplication, write/check/force semantics | 6 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
 | `src/feedback.rs` | code | JSONL feedback append with kind/message validation | 2 unit tests + feedback integration |
 | `src/lint.rs` | code | Authored-Markdown link, code-fence and Rust snippet syntax checks (rustfmt; online mode injectable) | 7 unit tests + `lint` integration |
@@ -114,7 +114,7 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 52 unit + 6 integration tests |
+| `cargo test --workspace` | 53 unit + 6 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack eval` | routing metadata and reference coverage |

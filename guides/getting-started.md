@@ -32,7 +32,7 @@ cargo build --workspace
 cargo run -p ruststack -- validate
 ```
 
-Expected: `validate: 22 sources, 6 skills, 0 errors, 0 warnings`.
+Expected: `validate: 23 sources, 6 skills, 0 errors, 0 warnings`.
 
 ## 3. Fetch knowledge (optional but recommended)
 

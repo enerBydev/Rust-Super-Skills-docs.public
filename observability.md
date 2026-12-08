@@ -56,7 +56,7 @@ the integration test suite, so field drift breaks CI.
 | Project discovery | `project.rs` unit tests | 2 |
 | Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 7 |
 | Index determinism | `index.rs` unit tests | 4 |
-| Install plans | `install.rs` unit tests | 5 |
+| Install plans | `install.rs` unit tests | 6 |
 | Status/doctor | `status.rs` unit tests | 2 |
 | Feedback | `feedback.rs` unit tests | 2 |
 | Evals | `eval.rs` unit tests | 3 |
@@ -69,7 +69,7 @@ the integration test suite, so field drift breaks CI.
 | Metrics | `metrics.rs` unit tests | 1 |
 | CLI end-to-end | `tests/cli.rs` | 6 |
 
-Total: **58 tests** (52 unit + 6 integration).
+Total: **59 tests** (53 unit + 6 integration).
 
 ## Operating checklist
 

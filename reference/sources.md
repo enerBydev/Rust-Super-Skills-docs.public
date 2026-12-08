@@ -1,6 +1,6 @@
 # Canonical Sources
 
-Declared in `sources/sources.toml` (22 entries). Domains: `core`, `async`,
+Declared in `sources/sources.toml` (23 entries). Domains: `core`, `async`,
 `web`, `ui`, `data`, `tooling`, `meta` (versions, releases, news).
 
 ## Language and core
@@ -35,6 +35,7 @@ Declared in `sources/sources.toml` (22 entries). Domains: `core`, `async`,
 | Id | Upstream | Mode | License |
 |---|---|---|---|
 | `dioxus-docs` | <https://dioxuslabs.com/learn/0.7/llms.txt> | http | MIT OR Apache-2.0 |
+| `dioxus-docs-full` | <https://dioxuslabs.com/learn/0.7/llms-full.txt> | http | MIT OR Apache-2.0 |
 | `dioxus-repo` | <https://github.com/DioxusLabs/dioxus> | raw-git | MIT OR Apache-2.0 |
 | `leptos-book` | <https://github.com/leptos-rs/book> | raw-git | MIT |
 | `wasm-bindgen` | <https://github.com/rustwasm/wasm-bindgen> | raw-git | MIT OR Apache-2.0 |
