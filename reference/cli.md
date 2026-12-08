@@ -66,10 +66,12 @@ unknown kind or an empty message.
 
 ### `lint [--online]`
 
-Checks every authored Markdown file: local link targets must exist and code
-fences must be balanced. Fetched references are excluded (upstream content is
-not ours to fix). `--online` additionally requests external `http(s)` links.
-Exit `1` on broken links or fence errors.
+Checks every authored Markdown file: local link targets must exist, code
+fences must be balanced, and Rust snippets must parse (checked with `rustfmt`,
+wrapped in `fn main` unless they look like a full crate). Fetched references
+are excluded (upstream content is not ours to fix). `--online` additionally
+requests external `http(s)` links. Exit `1` on broken links, fence or snippet
+errors.
 
 ### `version-drift --base <lock.json> [--fail-on-drift]`
 
@@ -77,6 +79,24 @@ Compares crate versions in the current lockfile against a baseline (for
 example `git show HEAD:.ruststack/lock.json`). A change of compatibility line
 (`0.7 → 0.8`, `1.x → 2.x`) is drift; patch bumps are not. `--fail-on-drift`
 exits `1`, which the sync workflow turns into a GitHub issue.
+
+### `search <query> [--domain <d>] [--source <id>] [--limit N]`
+
+Case-insensitive full-text search over `references/`, with optional domain and
+source filters. Prints `path:line: text` hits (default limit 50, `0` = all).
+
+### `route <query> [--limit N]`
+
+Ranks domain skills for a task description using their trigger metadata and
+prints the best candidates (default 2, matching the router's rule). It is the
+deterministic version of the routing table: useful to verify a decision.
+
+### `scan [--strict]`
+
+Heuristically scans `references/` for prompt-injection markers (`ignore
+previous instructions`, `reveal your system prompt`, ...). Advisory by
+default; `--strict` exits `1` when a high-risk marker is found. It is a
+warning system, not a guarantee: human review of sync PRs remains the control.
 
 ### `eval`
 
@@ -96,6 +116,7 @@ exists. Exit `1` on failed cases.
 
 Every command with `--json` emits a single JSON document: `ValidateReport`,
 `FetchReport`, `IndexReport`, `InstallReport`, `StatusReport`, `DoctorReport`,
-`EvalReport`, `LintReport`, `VersionDriftReport` or `{"recorded": "<path>"}`.
+`EvalReport`, `LintReport`, `VersionDriftReport`, `SearchReport`,
+`RouteReport`, `ScanReport` or `{"recorded": "<path>"}`.
 Field names are stable and covered by integration tests (`status --json` is
 parsed in `tests/cli.rs`).

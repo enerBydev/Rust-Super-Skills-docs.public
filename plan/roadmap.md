@@ -9,17 +9,29 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift + observability | 48 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan + observability | 58 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
 | F6 Publication | main + docs pushes, `v0.1.0` tag | `git ls-remote` |
 
+## Feedback round (2026-12-08)
+
+Derived from the isolated sandbox test and review of the living pipeline:
+
+- `ruststack search`: deterministic retrieval over the snapshot.
+- `ruststack route`: deterministic skill ranking from trigger metadata.
+- `ruststack scan --strict`: prompt-injection marker gate over fetched content.
+- Rust snippet syntax validation in `lint` (rustfmt, no name resolution).
+- Installed references now live at `<dest>/references/`, matching what skills
+  say (previously `<dest>/rust-super-skills-references/`).
+- Router clarifies that `requires` is prerequisite knowledge, not transitive
+  loading (the two-skill budget still holds).
+
 ## Next (v0.2 candidates)
 
-- **Snippet compilation harness**: compile opt-in `rust,compile` blocks with a
-  scratch crate; most snippets are illustrative fragments today, so `lint`
-  only enforces balanced fences and link integrity.
+- **Full snippet compilation harness**: compile opt-in `rust,compile` blocks
+  with a scratch crate; `lint` already validates syntax with rustfmt.
 - **Semantic search index** (optional embeddings) exposed as an MCP server for
   agents that prefer retrieval over `grep`.
 - **More sources**: Bevy, Tauri, Embassy, SeaORM, Diesel, Ratatui, `rustc` dev

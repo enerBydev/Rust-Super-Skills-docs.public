@@ -33,7 +33,8 @@ L3/L4.
 2. `ruststack index` regenerates `references/INDEX.md` and `references/llms.txt`
    deterministically (no timestamps, so `--check` can gate CI).
 3. Agents load L2 progressively: router first, at most two domain skills, then
-   `grep` L1 only when API-level detail is needed.
+   `grep` or `ruststack search` on L1 only when API-level detail is needed.
+   `ruststack route` exposes the same routing decision deterministically.
 4. `ruststack install` materializes L2 + L3 into each CLI's layout.
 5. The weekly `knowledge-sync` workflow opens a PR with the L1 diff; a human
    reviews before merge.

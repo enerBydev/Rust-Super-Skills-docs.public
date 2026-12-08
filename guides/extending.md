@@ -94,3 +94,6 @@ is absent or a reference term is missing from an existing snapshot.
 ```bash
 scripts/quality-gate.sh
 ```
+
+Rust code fences in authored Markdown are syntax-checked by `lint`; keep them
+parseable or mark pseudo-code as ```text.

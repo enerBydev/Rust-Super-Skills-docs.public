@@ -92,6 +92,10 @@ reproduces it byte-for-byte.
 changed documents are expected (upstream edits, new versions) before merge.
 Nothing is auto-merged. `SYNC_LOG.md` records each sync's source outcomes.
 
+**CI gates on the pack:** `lint` (local links, code fences, Rust snippet
+syntax), `scan --strict` (prompt-injection markers in the snapshot),
+`index --check` (manifests match) and `eval` (routing metadata).
+
 ## Freshness monitoring
 
 ```bash

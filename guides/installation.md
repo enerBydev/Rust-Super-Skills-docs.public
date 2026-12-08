@@ -37,8 +37,8 @@ reports status without merging anything.
 ## Knowledge references
 
 By default the snapshot is not copied. Add `--with-references` to place it at
-`<dest>/rust-super-skills-references/` (the adapter tells agents it exists).
-This keeps normal installs small while allowing fully self-contained bundles.
+`<dest>/references/` (the same relative path the skills expect). This keeps
+normal installs small while allowing fully self-contained bundles.
 
 ## Global vs project-local
 

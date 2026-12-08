@@ -7,8 +7,8 @@ The five pillars are implemented as concrete artifacts, not aspirations.
 | **Monitor** | freshness + health checks, weekly sync, version-drift issues | `ruststack status`, `status --fail-on-stale`, `doctor`, `sync.yml` |
 | **Measure** | one JSONL line per command run | `.ruststack/metrics.jsonl` |
 | **Trace** | `tracing` spans and events | stderr, `RUSTSTACK_LOG=debug` |
-| **Observe** | stable JSON reports + provenance | `--json`, `references/INDEX.md`, `.ruststack/lock.json` |
-| **Test** | unit, integration, golden evals, lint, CI gate | `cargo test`, `ruststack eval`, `ruststack lint`, `index --check`, `scripts/quality-gate.sh` |
+| **Observe** | stable JSON reports + provenance + deterministic retrieval | `--json`, `references/INDEX.md`, `.ruststack/lock.json`, `ruststack search`, `ruststack route` |
+| **Test** | unit, integration, golden evals, lint, injection scan, CI gate | `cargo test`, `ruststack eval`, `ruststack lint`, `ruststack scan --strict`, `index --check`, `scripts/quality-gate.sh` |
 
 ## Measure: metrics schema
 
@@ -60,13 +60,16 @@ the integration test suite, so field drift breaks CI.
 | Status/doctor | `status.rs` unit tests | 2 |
 | Feedback | `feedback.rs` unit tests | 2 |
 | Evals | `eval.rs` unit tests | 3 |
-| Authored Markdown lint | `lint.rs` unit tests | 5 |
+| Authored Markdown lint | `lint.rs` unit tests | 7 |
 | Version drift | `versions.rs` unit tests | 3 |
+| Deterministic routing | `route.rs` unit tests | 3 |
+| Knowledge search | `search.rs` unit tests | 3 |
+| Injection scan | `scan.rs` unit tests | 2 |
 | Contract validation | `validate.rs` unit tests | 2 |
 | Metrics | `metrics.rs` unit tests | 1 |
 | CLI end-to-end | `tests/cli.rs` | 6 |
 
-Total: **48 tests** (42 unit + 6 integration).
+Total: **58 tests** (52 unit + 6 integration).
 
 ## Operating checklist
 
@@ -78,6 +81,7 @@ cargo run -p ruststack -- validate
 cargo run -p ruststack -- index --check
 cargo run -p ruststack -- eval
 cargo run -p ruststack -- lint
+cargo run -p ruststack -- scan --strict
 cargo run -p ruststack -- doctor
 ```
 

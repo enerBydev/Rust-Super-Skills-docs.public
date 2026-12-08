@@ -86,7 +86,10 @@ covered by their module tests.
 | `src/install.rs` | code | Target expansion, plan de-duplication, write/check/force semantics | 5 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
 | `src/feedback.rs` | code | JSONL feedback append with kind/message validation | 2 unit tests + feedback integration |
-| `src/lint.rs` | code | Authored-Markdown link and code-fence checks (online mode injectable) | 4 unit tests + `lint` integration |
+| `src/lint.rs` | code | Authored-Markdown link, code-fence and Rust snippet syntax checks (rustfmt; online mode injectable) | 7 unit tests + `lint` integration |
+| `src/route.rs` | code | Deterministic skill ranking from trigger metadata | 3 unit tests + `route` command |
+| `src/scan.rs` | code | Heuristic prompt-injection markers in fetched knowledge | 2 unit tests + `scan --strict` gate |
+| `src/search.rs` | code | Full-text search over references with domain/source filters | 3 unit tests + `search` command |
 | `src/versions.rs` | code | Compatibility-line drift between lockfiles | 3 unit tests + `version-drift` command |
 | `src/eval.rs` | code | Golden-case execution and domain snapshot term search | 3 unit tests + real-pack eval |
 | `src/observability.rs` | code | Tracing subscriber (stderr, env filter, ANSI only on TTY) | Exercised by every CLI run |
@@ -111,11 +114,12 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 42 unit + 6 integration tests |
+| `cargo test --workspace` | 52 unit + 6 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack eval` | routing metadata and reference coverage |
-| `ruststack lint` | authored Markdown links resolve, code fences balanced |
+| `ruststack lint` | authored Markdown links resolve, code fences balanced, Rust snippets parse |
+| `ruststack scan --strict` | no prompt-injection markers in the knowledge snapshot |
 | `ruststack doctor` | environment, structure and freshness |
 | `ruststack install --target all --dest <tmp> --check` | installed layout matches the pack |
 | `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` | public docs build cleanly |
