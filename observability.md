@@ -4,11 +4,11 @@ The five pillars are implemented as concrete artifacts, not aspirations.
 
 | Pillar | Implementation | Artifact / command |
 |---|---|---|
-| **Monitor** | freshness + health checks, weekly sync | `ruststack status`, `status --fail-on-stale`, `doctor`, `sync.yml` |
+| **Monitor** | freshness + health checks, weekly sync, version-drift issues | `ruststack status`, `status --fail-on-stale`, `doctor`, `sync.yml` |
 | **Measure** | one JSONL line per command run | `.ruststack/metrics.jsonl` |
 | **Trace** | `tracing` spans and events | stderr, `RUSTSTACK_LOG=debug` |
 | **Observe** | stable JSON reports + provenance | `--json`, `references/INDEX.md`, `.ruststack/lock.json` |
-| **Test** | unit, integration, golden evals, CI gate | `cargo test`, `ruststack eval`, `index --check`, `scripts/quality-gate.sh` |
+| **Test** | unit, integration, golden evals, lint, CI gate | `cargo test`, `ruststack eval`, `ruststack lint`, `index --check`, `scripts/quality-gate.sh` |
 
 ## Measure: metrics schema
 
@@ -53,15 +53,20 @@ the integration test suite, so field drift breaks CI.
 |---|---|---|
 | Frontmatter parser | `frontmatter.rs` unit tests | 4 |
 | Config registry | `config.rs` unit tests | 2 |
-| Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 6 |
-| Index determinism | `index.rs` unit tests | 3 |
+| Project discovery | `project.rs` unit tests | 2 |
+| Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 7 |
+| Index determinism | `index.rs` unit tests | 4 |
 | Install plans | `install.rs` unit tests | 5 |
 | Status/doctor | `status.rs` unit tests | 2 |
 | Feedback | `feedback.rs` unit tests | 2 |
 | Evals | `eval.rs` unit tests | 3 |
+| Authored Markdown lint | `lint.rs` unit tests | 5 |
+| Version drift | `versions.rs` unit tests | 3 |
+| Contract validation | `validate.rs` unit tests | 2 |
 | Metrics | `metrics.rs` unit tests | 1 |
-| Project discovery | `project.rs` unit tests | 2 |
 | CLI end-to-end | `tests/cli.rs` | 6 |
+
+Total: **48 tests** (42 unit + 6 integration).
 
 ## Operating checklist
 
@@ -72,6 +77,7 @@ cargo test --workspace
 cargo run -p ruststack -- validate
 cargo run -p ruststack -- index --check
 cargo run -p ruststack -- eval
+cargo run -p ruststack -- lint
 cargo run -p ruststack -- doctor
 ```
 

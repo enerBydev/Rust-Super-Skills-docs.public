@@ -20,6 +20,7 @@ covered by their module tests.
 | `README.md` | doc | Public entry: what, quickstart, layout, docs links | Quickstart commands are exercised by the QA checklist |
 | `VERSION` | metadata | Single release version (`0.1.0`) | Release runbook bumps it together with `CHANGELOG.md` and the tag |
 | `CHANGELOG.md` | doc | Keep-a-Changelog history | Release process appends before tagging |
+| `SYNC_LOG.md` | generated doc | Markdown summary appended by `fetch --report` in CI | `fetch --report` unit test; sync workflow |
 | `CONTRIBUTING.md` | doc | Workflow, frontmatter contract, source/skill extension rules | Referenced by docs and PR template expectations |
 | `SECURITY.md` | doc | Disclosure policy and threat-model summary | Reviewed with the internal threat model |
 | `LICENSE-MIT` | legal | Dual license option 1 | Matches `Cargo.toml` `license` |
@@ -54,6 +55,7 @@ covered by their module tests.
 | `adapters/GEMINI.md` | template | Gemini CLI pointer | `validate`; `install --target gemini` |
 | `adapters/cursor/rust-super-skills.mdc` | template | Cursor rule (frontmatter + routing) | `validate`; `install --target cursor` |
 | `adapters/copilot/copilot-instructions.md` | template | GitHub Copilot instructions | `validate`; `install --target copilot` |
+| `adapters/commands/rust-sync.md` | template | `/rust-sync` command for OpenCode/Claude Code | `validate` requires it; `install` writes it to both command dirs |
 
 ## Evals, inbox and generated knowledge
 
@@ -63,7 +65,7 @@ covered by their module tests.
 | `evals/README.md` | doc | Explains the deterministic harness and `skip` semantics | Mirrors `eval.rs` behavior |
 | `inbox/README.md` | doc | Feedback channel usage | `feedback` writes next to it |
 | `references/README.md` | doc | Layout and trust rules for the snapshot | Describes the generator output |
-| `references/INDEX.md` | generated | Provenance inventory: domain, source, files, bytes, date, crate | `ruststack index --check` (deterministic) |
+| `references/INDEX.md` | generated | Provenance inventory: domain, source, files, bytes, date, crate version, license | `ruststack index --check` (deterministic) |
 | `references/llms.txt` | generated | Compact agent-facing map per domain | `ruststack index --check` |
 | `references/<domain>/<source-id>/**` | generated | Verbatim fetched documents (Markdown/JSON/RSS) | `.ruststack/lock.json` hash + `INDEX.md` + `eval` term checks |
 
@@ -84,6 +86,8 @@ covered by their module tests.
 | `src/install.rs` | code | Target expansion, plan de-duplication, write/check/force semantics | 5 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
 | `src/feedback.rs` | code | JSONL feedback append with kind/message validation | 2 unit tests + feedback integration |
+| `src/lint.rs` | code | Authored-Markdown link and code-fence checks (online mode injectable) | 4 unit tests + `lint` integration |
+| `src/versions.rs` | code | Compatibility-line drift between lockfiles | 3 unit tests + `version-drift` command |
 | `src/eval.rs` | code | Golden-case execution and domain snapshot term search | 3 unit tests + real-pack eval |
 | `src/observability.rs` | code | Tracing subscriber (stderr, env filter, ANSI only on TTY) | Exercised by every CLI run |
 | `src/metrics.rs` | code | JSONL run metrics + latest-run reader | 1 unit test |
@@ -107,10 +111,12 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 31 unit + 6 integration tests |
+| `cargo test --workspace` | 42 unit + 6 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack eval` | routing metadata and reference coverage |
+| `ruststack lint` | authored Markdown links resolve, code fences balanced |
 | `ruststack doctor` | environment, structure and freshness |
 | `ruststack install --target all --dest <tmp> --check` | installed layout matches the pack |
+| `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps` | public docs build cleanly |
 | `scripts/quality-gate.sh` | all of the above, in order |

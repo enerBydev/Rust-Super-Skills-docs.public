@@ -27,10 +27,12 @@ Checks `sources.toml` semantics, every `skills/*/SKILL.md` frontmatter, the
 router, cross-references, required adapter templates and golden cases.
 Exit `1` if any error is reported.
 
-### `fetch [--source <id>]... [--dry-run] [--offline] [--allow-partial]`
+### `fetch [--source <id>]... [--dry-run] [--offline] [--allow-partial] [--report <path>]`
 
 Ingests selected sources (all enabled by default), updates
 `.ruststack/lock.json`, and writes `references/<domain>/<id>/`.
+`--report` appends a Markdown summary to a file (used for `SYNC_LOG.md`) only
+when something was fetched or failed.
 Exit `1` if any source failed and `--allow-partial` is absent.
 
 ### `index [--check]`
@@ -62,6 +64,20 @@ warnings do not fail.
 Appends a timestamped JSONL entry to `inbox/feedback.jsonl`. Exit `1` on an
 unknown kind or an empty message.
 
+### `lint [--online]`
+
+Checks every authored Markdown file: local link targets must exist and code
+fences must be balanced. Fetched references are excluded (upstream content is
+not ours to fix). `--online` additionally requests external `http(s)` links.
+Exit `1` on broken links or fence errors.
+
+### `version-drift --base <lock.json> [--fail-on-drift]`
+
+Compares crate versions in the current lockfile against a baseline (for
+example `git show HEAD:.ruststack/lock.json`). A change of compatibility line
+(`0.7 → 0.8`, `1.x → 2.x`) is drift; patch bumps are not. `--fail-on-drift`
+exits `1`, which the sync workflow turns into a GitHub issue.
+
 ### `eval`
 
 Runs `evals/golden.toml`: skill file exists, expected trigger substrings are
@@ -80,5 +96,6 @@ exists. Exit `1` on failed cases.
 
 Every command with `--json` emits a single JSON document: `ValidateReport`,
 `FetchReport`, `IndexReport`, `InstallReport`, `StatusReport`, `DoctorReport`,
-`EvalReport` or `{"recorded": "<path>"}`. Field names are stable and covered by
-integration tests (`status --json` is parsed in `tests/cli.rs`).
+`EvalReport`, `LintReport`, `VersionDriftReport` or `{"recorded": "<path>"}`.
+Field names are stable and covered by integration tests (`status --json` is
+parsed in `tests/cli.rs`).

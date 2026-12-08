@@ -9,7 +9,7 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval + observability | 37 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift + observability | 48 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
@@ -17,6 +17,9 @@ public summary.
 
 ## Next (v0.2 candidates)
 
+- **Snippet compilation harness**: compile opt-in `rust,compile` blocks with a
+  scratch crate; most snippets are illustrative fragments today, so `lint`
+  only enforces balanced fences and link integrity.
 - **Semantic search index** (optional embeddings) exposed as an MCP server for
   agents that prefer retrieval over `grep`.
 - **More sources**: Bevy, Tauri, Embassy, SeaORM, Diesel, Ratatui, `rustc` dev
@@ -26,7 +29,7 @@ public summary.
   `dioxus-crate` version instead of a hardcoded `0.7`.
 - **CI matrix** across Linux/macOS/Windows for the CLI.
 - **Automatic staleness issues**: `monitor.yml` opening an issue when
-  `status --fail-on-stale` trips.
+  `status --fail-on-stale` trips (version drift already opens one).
 - **Reference subsets**: fetch only the pages a domain skill actually cites,
   via per-source `include` filters.
 

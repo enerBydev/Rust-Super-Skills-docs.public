@@ -18,8 +18,8 @@ ruststack install --target <all|opencode|claude|codex|gemini|cursor|copilot> \
 
 | Target | Skill files | Adapter |
 |---|---|---|
-| `opencode` | `.opencode/skills/<skill>/SKILL.md` | `AGENTS.md` |
-| `claude` | `.claude/skills/<skill>/SKILL.md` | `CLAUDE.md` |
+| `opencode` | `.opencode/skills/<skill>/SKILL.md` | `AGENTS.md` + `.opencode/command/rust-sync.md` |
+| `claude` | `.claude/skills/<skill>/SKILL.md` | `CLAUDE.md` + `.claude/commands/rust-sync.md` |
 | `codex` | — | `AGENTS.md` |
 | `gemini` | — | `GEMINI.md` |
 | `cursor` | — | `.cursor/rules/rust-super-skills.mdc` |
@@ -29,7 +29,10 @@ ruststack install --target <all|opencode|claude|codex|gemini|cursor|copilot> \
 (`rust-core`, `rust-async`, `rust-web`, `dioxus`, `rust-data`, `rust-tooling`).
 
 Only CLIs with a native skill directory receive the skill tree; the rest get an
-adapter that points the agent at the repository skills.
+adapter that points the agent at the repository skills. OpenCode and Claude
+Code also receive the `/rust-sync` command (`.opencode/command/` and
+`.claude/commands/`), which refreshes the snapshot, regenerates the index and
+reports status without merging anything.
 
 ## Knowledge references
 

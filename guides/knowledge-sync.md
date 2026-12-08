@@ -82,13 +82,15 @@ reproduces it byte-for-byte.
 `.github/workflows/sync.yml` runs every Monday at 06:00 UTC (or manually via
 `workflow_dispatch`):
 
-1. `fetch --allow-partial`
+1. `fetch --allow-partial --report SYNC_LOG.md`
 2. `index`
-3. if the tree changed: branch, commit, push, `gh pr create`
+3. `version-drift --base <HEAD lockfile>` (a compatibility-line change opens
+   an issue for review)
+4. if the tree changed: branch, commit, push, `gh pr create`
 
 **Review policy:** the PR diff is untrusted content. A human checks that
 changed documents are expected (upstream edits, new versions) before merge.
-Nothing is auto-merged.
+Nothing is auto-merged. `SYNC_LOG.md` records each sync's source outcomes.
 
 ## Freshness monitoring
 
