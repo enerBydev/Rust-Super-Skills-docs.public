@@ -27,13 +27,15 @@ Checks `sources.toml` semantics, every `skills/*/SKILL.md` frontmatter, the
 router, cross-references, required adapter templates and golden cases.
 Exit `1` if any error is reported.
 
-### `fetch [--source <id>]... [--dry-run] [--offline] [--allow-partial] [--report <path>]`
+### `fetch [--source <id>]... [--dry-run] [--offline] [--allow-partial] [--report <path>] [--prune]`
 
 Ingests selected sources (all enabled by default), updates
 `.ruststack/lock.json`, and writes `references/<domain>/<id>/`.
 HTTP requests use a 30 s timeout and up to 3 attempts with exponential
 backoff. `--report` appends a Markdown summary to a file (used for
-`SYNC_LOG.md`) only when something was fetched or failed.
+`SYNC_LOG.md`) only when something was fetched, failed or pruned. `--prune`
+removes references trees and lock entries of sources that are no longer
+declared or are disabled (`--dry-run` reports without deleting).
 Exit `1` if any source failed and `--allow-partial` is absent.
 
 ### `index [--check]`
@@ -41,12 +43,15 @@ Exit `1` if any source failed and `--allow-partial` is absent.
 Writes `references/INDEX.md` and `references/llms.txt`. With `--check`, writes
 nothing and exits `1` when the committed files are stale.
 
-### `install [--target <t>]... [--dest <path>] [--force] [--check] [--with-references]`
+### `install [--target <t>]... [--dest <path>] [--force] [--check] [--with-references] [--with-cli]`
 
 Materializes skills and adapters. Targets: `all`, `opencode`, `claude`,
 `codex`, `gemini`, `cursor`, `copilot` (default `all`). `--dest` defaults to
 the project root. `--check` verifies without writing. `--force` overwrites
-differences. Exit `1` on conflicts or missing files.
+differences. `--with-references` copies the knowledge snapshot;
+`--with-cli` ships the running `ruststack` binary under
+`.rust-super-skills/bin/` so helpers work without a global install.
+Exit `1` on conflicts or missing files.
 
 ### `status [--fail-on-stale]`
 
@@ -94,10 +99,19 @@ deterministic version of the routing table: useful to verify a decision.
 
 ### `scan [--strict]`
 
-Heuristically scans `references/` for prompt-injection markers (`ignore
-previous instructions`, `reveal your system prompt`, ...). Advisory by
-default; `--strict` exits `1` when a high-risk marker is found. It is a
-warning system, not a guarantee: human review of sync PRs remains the control.
+Heuristically scans `references/` for prompt-injection markers with severity
+levels (High/Medium). Text is lowercased and zero-width characters are
+stripped before matching. Reviewed exceptions live in
+`security/scan-waivers.toml` (exact path + pattern + reason) and are reported
+separately. Advisory by default; `--strict` exits `1` only on unwaived
+High-severity markers. It is a warning system, not a guarantee: human review
+of sync PRs remains the control.
+
+### `notice [--check]`
+
+Generates `NOTICE.md` deterministically from `sources/sources.toml` and the
+lockfile: every source with its upstream URL, declared license and fetch date.
+`--check` compares without writing and exits `1` when stale (CI gate).
 
 ### `metrics`
 
@@ -128,7 +142,7 @@ exists. Exit `1` on failed cases.
 Every command with `--json` emits a single JSON document: `ValidateReport`,
 `FetchReport`, `IndexReport`, `InstallReport`, `StatusReport`, `DoctorReport`,
 `EvalReport`, `LintReport`, `VersionDriftReport`, `SearchReport`,
-`RouteReport`, `ScanReport`, `VerifyReport`, `CommandStats` or
-`{"recorded": "<path>"}`.
+`RouteReport`, `ScanReport`, `VerifyReport`, `NoticeReport`, `CommandStats`
+or `{"recorded": "<path>"}`.
 Field names are stable and covered by integration tests (`status --json` is
 parsed in `tests/cli.rs`).

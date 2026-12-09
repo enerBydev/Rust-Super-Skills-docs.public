@@ -9,7 +9,7 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan/verify/metrics + observability | 65 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan/verify/metrics/notice + observability | 98 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
@@ -36,6 +36,11 @@ Derived from the isolated sandbox test and review of the living pipeline:
 - `ruststack metrics` aggregates runs and latency percentiles.
 - Install manifest with pack version and targets.
 - CI matrix across Linux, macOS and Windows with LF normalization.
+- Scan v2 with severity, zero-width normalization and reviewed waivers.
+- Sparse checkout with exact matched paths for raw-git sources.
+- `fetch --prune`, `ruststack notice` and `install --with-cli`.
+- Word-boundary routing and non-vacuous eval expectations.
+- Branch protection on `main` with the CI matrix as required checks.
 
 ## Next (v0.2 candidates)
 

@@ -83,7 +83,7 @@ reproduces it byte-for-byte.
 `workflow_dispatch`):
 
 1. `fetch --allow-partial --report SYNC_LOG.md`
-2. `index`
+2. `index` and `notice`
 3. `version-drift --base <HEAD lockfile>` (a compatibility-line change opens
    an issue for review)
 4. if the tree changed: branch, commit, push, `gh pr create`
@@ -91,9 +91,12 @@ reproduces it byte-for-byte.
 **Review policy:** the PR diff is untrusted content. A human checks that
 changed documents are expected (upstream edits, new versions) before merge.
 Nothing is auto-merged. `SYNC_LOG.md` records each sync's source outcomes.
+`fetch --prune` is available but deliberately not wired into the automated
+sync: pruning is a reviewed decision.
 
 **CI gates on the pack:** `lint` (local links, code fences, Rust snippet
-syntax), `scan --strict` (prompt-injection markers in the snapshot),
+syntax), `scan --strict` (unwaived high-severity injection markers in the
+snapshot), `verify` (snapshot hashes match the lockfile), `notice --check`,
 `index --check` (manifests match) and `eval` (routing metadata).
 
 ## Freshness monitoring

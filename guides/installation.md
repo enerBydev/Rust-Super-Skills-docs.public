@@ -47,8 +47,13 @@ By default the snapshot is not copied. Add `--with-references` to place it at
 normal installs small while allowing fully self-contained bundles.
 
 Every install also writes `.rust-super-skills/manifest.json` with the pack
-version, the selected targets and whether references were included.
-`install --check` verifies it like any other installed file.
+version, the selected targets, whether references were included and, with
+`--with-cli`, `"cli": true`. `install --check` verifies it like any other
+installed file.
+
+`--with-cli` copies the running `ruststack` binary to
+`.rust-super-skills/bin/ruststack` (plus the executable bit on Unix) so agents
+can use `search`/`route` without a global installation.
 
 ## Global vs project-local
 

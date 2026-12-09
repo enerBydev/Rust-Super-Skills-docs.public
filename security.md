@@ -23,8 +23,11 @@ instructions. Mitigations:
    during CI (heuristic warning, not a guarantee).
 5. `ruststack verify` re-hashes the snapshot against the committed lockfile, so
    manual edits or corruption fail CI.
-6. No downloaded code is executed by the pipeline.
-7. Provenance (hash, date, URL) is recorded in the lockfile for auditing.
+6. `ruststack scan --strict` uses reviewed waivers for known-benign matches;
+   the waiver file is part of the reviewed diff.
+7. `NOTICE.md` attributes every upstream source and its license.
+8. No downloaded code is executed by the pipeline.
+9. Provenance (hash, date, URL) is recorded in the lockfile for auditing.
 
 ## Secrets
 

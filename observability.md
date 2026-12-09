@@ -49,28 +49,29 @@ the integration test suite, so field drift breaks CI.
 
 ## Test: what is covered where
 
-| Layer | Where | Count (v0.1.0) |
+| Layer | Where | Count |
 |---|---|---|
-| Frontmatter parser | `frontmatter.rs` unit tests | 4 |
-| Config registry | `config.rs` unit tests | 2 |
-| Project discovery | `project.rs` unit tests | 2 |
-| Ingestion (fake HTTP, local git) | `fetch.rs` unit tests | 9 |
-| Index determinism | `index.rs` unit tests | 4 |
-| Install plans | `install.rs` unit tests | 6 |
-| Status/doctor | `status.rs` unit tests | 2 |
-| Feedback | `feedback.rs` unit tests | 2 |
-| Evals | `eval.rs` unit tests | 3 |
-| Authored Markdown lint | `lint.rs` unit tests | 7 |
-| Version drift | `versions.rs` unit tests | 3 |
-| Deterministic routing | `route.rs` unit tests | 3 |
-| Knowledge search | `search.rs` unit tests | 3 |
-| Injection scan | `scan.rs` unit tests | 2 |
-| Lockfile verification | `verify.rs` unit tests | 3 |
-| Contract validation | `validate.rs` unit tests | 2 |
-| Metrics | `metrics.rs` unit tests | 2 |
-| CLI end-to-end | `tests/cli.rs` | 6 |
+| Frontmatter parser | `frontmatter.rs` | 4 |
+| Config registry | `config.rs` | 4 |
+| Project discovery | `project.rs` | 2 |
+| Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 18 |
+| Index determinism | `index.rs` | 4 |
+| Install plans | `install.rs` | 8 |
+| Status/doctor | `status.rs` | 2 |
+| Feedback | `feedback.rs` | 2 |
+| Evals | `eval.rs` | 5 |
+| Authored Markdown lint | `lint.rs` | 7 |
+| Version drift | `versions.rs` | 3 |
+| Deterministic routing | `route.rs` | 5 |
+| Knowledge search | `search.rs` | 4 |
+| Injection scan | `scan.rs` | 9 |
+| Lockfile verification | `verify.rs` | 3 |
+| Third-party notice | `notice.rs` | 4 |
+| Contract validation | `validate.rs` | 2 |
+| Metrics | `metrics.rs` | 2 |
+| CLI end-to-end | `tests/cli.rs` | 10 |
 
-Total: **65 tests** (59 unit + 6 integration).
+Total: **98 tests** (88 unit + 10 integration).
 
 ## Operating checklist
 
