@@ -43,7 +43,7 @@ Exit `1` if any source failed and `--allow-partial` is absent.
 Writes `references/INDEX.md` and `references/llms.txt`. With `--check`, writes
 nothing and exits `1` when the committed files are stale.
 
-### `install [--target <t>]... [--dest <path>] [--force] [--check] [--with-references] [--with-cli]`
+### `install [--target <t>]... [--dest <path>] [--force] [--check] [--with-references] [--with-cli] [--max-bundle-bytes <bytes>]`
 
 Materializes skills and adapters. Targets: `all`, `opencode`, `claude`,
 `codex`, `gemini`, `cursor`, `copilot` (default `all`). `--dest` defaults to
@@ -51,6 +51,8 @@ the project root. `--check` verifies without writing. `--force` overwrites
 differences. `--with-references` copies the knowledge snapshot;
 `--with-cli` ships the running `ruststack` binary under
 `.rust-super-skills/bin/` so helpers work without a global install.
+`--max-bundle-bytes` overrides the pack budget (`max_bundle_bytes`, default
+64 MiB) for the references bundle.
 Exit `1` on conflicts or missing files.
 
 ### `status [--fail-on-stale]`

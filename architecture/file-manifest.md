@@ -79,13 +79,13 @@ covered by their module tests.
 | `src/lib.rs` | code | Module map and crate-level pipeline documentation | `cargo doc -p ruststack` |
 | `src/main.rs` | code | CLI wiring, tracing init, metrics lifecycle, exit codes | `tests/cli.rs` |
 | `src/cli.rs` | code | Clap command/flag contract | `ruststack --help`; docs/reference/cli.md |
-| `src/config.rs` | code | `sources.toml` schema, defaults, per-source size override, semantic validation | 4 unit tests |
+| `src/config.rs` | code | `sources.toml` schema, defaults, per-source size override, bundle budget, semantic validation | 5 unit tests |
 | `src/project.rs` | code | Pack discovery and per-source size lookup | 2 unit tests |
 | `src/frontmatter.rs` | code | Dependency-free YAML-subset parser for skill metadata | 4 unit tests |
 | `src/validate.rs` | code | Contract checks: sources, skills, line budget, router, adapters, evals | 2 unit tests + real-pack integration |
-| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries, sparse checkout, prune, normalized crates.io payloads, atomic staging, hashing, lockfile | 21 unit tests (fake HTTP, local git, retry, sparse, prune, normalization) |
+| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries, sparse checkout, prune, normalized crates.io payloads, atomic staging, hashing, lockfile | 22 unit tests (fake HTTP, local git, retry, sparse, prune, normalization) |
 | `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt` (license column), tree stats | 4 unit tests + `index --check` |
-| `src/install.rs` | code | Targets, portable + native trees, manifest, CLI copy, write/check/force | 8 unit tests + install integration |
+| `src/install.rs` | code | Targets, portable + native trees, manifest, CLI copy, bundle budget, write/check/force | 11 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
 | `src/feedback.rs` | code | JSONL feedback append with kind/message validation | 2 unit tests + feedback integration |
 | `src/eval.rs` | code | Golden-case execution (expectation guard) and snapshot term search | 5 unit tests + real-pack eval |
@@ -99,6 +99,7 @@ covered by their module tests.
 | `src/observability.rs` | code | Tracing subscriber (stderr, env filter, ANSI only on TTY) | Exercised by every CLI run |
 | `src/test_support.rs` | code (cfg(test)) | Shared temporary-pack fixture | Compiled only for tests |
 | `tests/cli.rs` | test | End-to-end binary tests (real pack, broken pack, install, prune, notice) | `cargo test --workspace` |
+| `benches/core.rs` | bench | Criterion benchmarks: frontmatter parse, route, search, human bytes | `cargo bench --no-run` |
 
 ## Submodules and runtime artifacts
 
@@ -118,7 +119,7 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 95 unit + 11 integration tests |
+| `cargo test --workspace` | 100 unit + 12 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack verify` | snapshot files match the lockfile hashes |

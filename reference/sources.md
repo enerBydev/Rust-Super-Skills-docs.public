@@ -1,6 +1,6 @@
 # Canonical Sources
 
-Declared in `sources/sources.toml` (23 entries). Domains: `core`, `async`,
+Declared in `sources/sources.toml` (30 entries). Domains: `core`, `async`,
 `web`, `ui`, `data`, `tooling`, `meta` (versions, releases, news).
 
 ## Language and core
@@ -13,6 +13,10 @@ Declared in `sources/sources.toml` (23 entries). Domains: `core`, `async`,
 | `rust-embedded-book` | <https://github.com/rust-embedded/book> | raw-git | MIT OR Apache-2.0 |
 | `thiserror` | <https://github.com/dtolnay/thiserror> | raw-git | MIT OR Apache-2.0 |
 | `anyhow` | <https://github.com/dtolnay/anyhow> | raw-git | MIT OR Apache-2.0 |
+| `edition-guide` | <https://github.com/rust-lang/edition-guide> | raw-git | MIT OR Apache-2.0 |
+| `api-guidelines` | <https://github.com/rust-lang/api-guidelines> | raw-git | MIT OR Apache-2.0 |
+| `style-guide` | <https://github.com/rust-lang/rust> (style guide) | raw-git | MIT OR Apache-2.0 |
+| `unsafe-code-guidelines` | <https://github.com/rust-lang/unsafe-code-guidelines> | raw-git | MIT OR Apache-2.0 |
 
 ## Async
 
@@ -45,6 +49,9 @@ Declared in `sources/sources.toml` (23 entries). Domains: `core`, `async`,
 | Id | Upstream | Mode | License |
 |---|---|---|---|
 | `clap` | <https://github.com/clap-rs/clap> | raw-git | MIT OR Apache-2.0 |
+| `cargo-book` | <https://github.com/rust-lang/cargo> | raw-git | MIT OR Apache-2.0 |
+| `clippy-book` | <https://github.com/rust-lang/rust-clippy> | raw-git | MIT OR Apache-2.0 |
+| `rustc-book` | <https://github.com/rust-lang/rust> (rustc book) | raw-git | MIT OR Apache-2.0 |
 
 ## Meta (freshness signals)
 

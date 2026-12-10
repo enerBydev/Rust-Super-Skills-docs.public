@@ -9,7 +9,7 @@ public summary.
 |---|---|---|
 | F0 Foundations | repos, submodules, toolchain, licenses | `git submodule status`, `cargo metadata` |
 | F1 Knowledge contract | `sources.toml`, frontmatter schema, router | `ruststack validate` |
-| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan/verify/metrics/notice + observability | 106 tests, clippy clean |
+| F2 `ruststack` CLI | fetch/index/install/status/doctor/feedback/eval/lint/version-drift/search/route/scan/verify/metrics/notice + observability | 112 tests, clippy clean |
 | F3 Skill content | router + 6 domain skills + 6 adapters | `validate`, `eval`, `install --check` |
 | F4 Hybrid docs | `docs/public` + `docs/internal` submodules | submodule commits |
 | F5 Quality/CI | golden evals, quality gate, ci.yml, sync.yml | `scripts/quality-gate.sh` |
@@ -41,6 +41,12 @@ Derived from the isolated sandbox test and review of the living pipeline:
 - `fetch --prune`, `ruststack notice` and `install --with-cli`.
 - Word-boundary routing and non-vacuous eval expectations.
 - Branch protection on `main` with the CI matrix as required checks.
+- MSRV 1.88 declared and checked in CI.
+- Seven more official Rust documentation sources (Cargo, rustc, Clippy,
+  Edition Guide, API Guidelines, Style Guide, Unsafe Code Guidelines).
+- Criterion benchmarks for the core paths.
+- Bundle size budget for `install --with-references`.
+- Dependabot, staleness monitor workflow, issue/PR templates and CODEOWNERS.
 
 ## Next (v0.2 candidates)
 
