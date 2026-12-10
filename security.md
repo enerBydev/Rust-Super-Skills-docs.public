@@ -33,13 +33,15 @@ instructions. Mitigations:
 
 ### What `verify` does and does not detect
 
-`verify` detects edits to the snapshot files, edits to the lockfile, and, when
-a digest anchor is supplied, a coordinated edit of both (the case where an
-attacker rewrites a document and its hash in the lockfile). It does **not**
-protect against an attacker who can also change the expected digest: the
-anchor is only as trustworthy as where it is stored. Keep it outside the
-repository under audit, in a signed tag, a release artifact or a build
-attestation, and never in the same commit as the lockfile.
+`verify` detects edits to snapshot files and missing snapshot files for every
+entry present in the lockfile. Without an anchor it does **not** detect
+lockfile-only changes (a removed entry, or edited `bytes`/`files` metadata):
+only the expected digest catches those. With `--digest`, a coordinated edit of
+a document and its hash is detected. It does **not** protect against an
+attacker who can also change the expected digest: the anchor is only as
+trustworthy as where it is stored. Keep it outside the repository under audit,
+in a signed tag, a release artifact or a build attestation, and never in the
+same commit as the lockfile.
 
 ## Secrets
 
