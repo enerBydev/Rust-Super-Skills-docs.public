@@ -6,7 +6,8 @@ idempotent, verifiable (`--check`) and refuses to overwrite differences unless
 
 ```bash
 ruststack install --target <all|opencode|claude|codex|gemini|cursor|copilot> \
-  [--dest <root>] [--force] [--check] [--with-references]
+  [--dest <root>] [--force] [--check] [--with-references] \
+  [--max-bundle-bytes <bytes>]
 ```
 
 - `--dest` defaults to the project root.
@@ -45,6 +46,17 @@ reports status without merging anything.
 By default the snapshot is not copied. Add `--with-references` to place it at
 `<dest>/references/` (the same relative path the skills expect). This keeps
 normal installs small while allowing fully self-contained bundles.
+
+The copied snapshot is size-budgeted: `settings.max_bundle_bytes` in
+`sources/sources.toml` caps it at **64 MiB** (`67108864` bytes) by default.
+An install whose snapshot exceeds the budget fails *before writing anything*
+and reports both the snapshot size and the budget; nothing is left behind in
+the destination. Pass `--max-bundle-bytes <bytes>` to override the pack
+setting for a single run (either direction: raise it for a larger bundle or
+lower it to enforce a tighter one).
+
+The human report shows the measured size as a `[bundle]` line, and the JSON
+report carries it as `bundle_bytes` (absent unless `--with-references`).
 
 Every install also writes `.rust-super-skills/manifest.json` with the pack
 version, the selected targets, whether references were included and, with
