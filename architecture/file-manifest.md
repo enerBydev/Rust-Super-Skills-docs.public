@@ -83,7 +83,7 @@ covered by their module tests.
 | `src/project.rs` | code | Pack discovery and per-source size lookup | 2 unit tests |
 | `src/frontmatter.rs` | code | Dependency-free YAML-subset parser for skill metadata | 4 unit tests |
 | `src/validate.rs` | code | Contract checks: sources, skills, line budget, router, adapters, evals | 2 unit tests + real-pack integration |
-| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries, sparse checkout, prune, atomic staging, hashing, lockfile | 18 unit tests (fake HTTP, local git, retry, sparse, prune) |
+| `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries, sparse checkout, prune, normalized crates.io payloads, atomic staging, hashing, lockfile | 21 unit tests (fake HTTP, local git, retry, sparse, prune, normalization) |
 | `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt` (license column), tree stats | 4 unit tests + `index --check` |
 | `src/install.rs` | code | Targets, portable + native trees, manifest, CLI copy, write/check/force | 8 unit tests + install integration |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
@@ -93,7 +93,7 @@ covered by their module tests.
 | `src/route.rs` | code | Deterministic skill ranking with word-boundary matching | 5 unit tests + `route` command |
 | `src/search.rs` | code | Full-text search over references with domain/source filters | 4 unit tests + `search` command |
 | `src/scan.rs` | code | Injection scan: severity, unicode normalization, reviewed waivers | 9 unit tests + `scan --strict` gate |
-| `src/verify.rs` | code | Re-hashes the snapshot against the lockfile | 3 unit tests + `verify` gate |
+| `src/verify.rs` | code | Re-hashes the snapshot against the lockfile and anchors a canonical lock digest | 7 unit tests + `verify` gate |
 | `src/notice.rs` | code | Deterministic third-party `NOTICE.md` from registry + lockfile | 4 unit tests + `notice --check` gate |
 | `src/metrics.rs` | code | JSONL run metrics, latest-run reader, per-command aggregates | 2 unit tests |
 | `src/observability.rs` | code | Tracing subscriber (stderr, env filter, ANSI only on TTY) | Exercised by every CLI run |
@@ -118,7 +118,7 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 88 unit + 10 integration tests |
+| `cargo test --workspace` | 95 unit + 11 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack verify` | snapshot files match the lockfile hashes |

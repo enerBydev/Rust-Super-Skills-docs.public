@@ -118,10 +118,20 @@ lockfile: every source with its upstream URL, declared license and fetch date.
 Aggregates `.ruststack/metrics.jsonl` per command: runs, errors, total and
 average milliseconds, p50 and p95. Pure local observability.
 
-### `verify`
+### `verify [--digest <hex>]`
 
 Re-hashes the knowledge snapshot and compares it with `.ruststack/lock.json`
 (manual edits, corruption, missing files). Exit `1` on any issue.
+
+It also computes a canonical digest of the lockfile (SHA-256 over the entries
+sorted by source id, covering id, fetch date, content hash, file and byte
+counts and crate version) and prints it as `digest: <hex>`. With
+`--digest <hex>` (or the `RUSTSTACK_LOCK_DIGEST` environment variable when the
+flag is absent) the digest is compared with that external anchor,
+case-insensitively: a mismatch adds a `lockfile` issue and exits `1`. The
+anchor is what catches a coordinated edit of both the snapshot and the
+lockfile, which per-file hashes alone cannot detect. The JSON report includes
+`digest`, `expected_digest` and `digest_ok`.
 
 ### `eval`
 

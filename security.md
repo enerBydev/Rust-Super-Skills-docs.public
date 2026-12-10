@@ -22,12 +22,24 @@ instructions. Mitigations:
 4. `ruststack scan --strict` flags high-risk injection markers in the snapshot
    during CI (heuristic warning, not a guarantee).
 5. `ruststack verify` re-hashes the snapshot against the committed lockfile, so
-   manual edits or corruption fail CI.
+   manual edits or corruption fail CI. It also prints a canonical lockfile
+   digest that can be pinned to an external anchor: `verify --digest <hex>`
+   (or `RUSTSTACK_LOCK_DIGEST`) fails when the lockfile no longer matches it.
 6. `ruststack scan --strict` uses reviewed waivers for known-benign matches;
    the waiver file is part of the reviewed diff.
 7. `NOTICE.md` attributes every upstream source and its license.
 8. No downloaded code is executed by the pipeline.
 9. Provenance (hash, date, URL) is recorded in the lockfile for auditing.
+
+### What `verify` does and does not detect
+
+`verify` detects edits to the snapshot files, edits to the lockfile, and, when
+a digest anchor is supplied, a coordinated edit of both (the case where an
+attacker rewrites a document and its hash in the lockfile). It does **not**
+protect against an attacker who can also change the expected digest: the
+anchor is only as trustworthy as where it is stored. Keep it outside the
+repository under audit, in a signed tag, a release artifact or a build
+attestation, and never in the same commit as the lockfile.
 
 ## Secrets
 

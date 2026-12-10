@@ -31,7 +31,9 @@ Domains: `core`, `async`, `web`, `ui`, `data`, `tooling`, `meta`.
 |---|---|---|
 | `raw-git` | `repo`, `include` globs, optional `branch` | shallow clone/pull in `.cache/ruststack/git/<id>`, copy matching files |
 | `http` | `url`, `dest` | download one document (llms.txt, RSS, JSON...) |
-| `crates-api` | `krate` | query crates.io, store `crate.json` and the latest version in the lock |
+| `crates-api` | `krate` | query crates.io, store a canonical `crate.json` and the latest version in the lock |
+
+`crates-api` keeps only `{id, max_stable_version, max_version}`, so volatile counters (`downloads`, `crates_cnt`) never dirty the lockfile or open spurious sync PRs.
 
 Semantics:
 

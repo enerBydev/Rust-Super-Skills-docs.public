@@ -54,7 +54,7 @@ the integration test suite, so field drift breaks CI.
 | Frontmatter parser | `frontmatter.rs` | 4 |
 | Config registry | `config.rs` | 4 |
 | Project discovery | `project.rs` | 2 |
-| Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 18 |
+| Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 21 |
 | Index determinism | `index.rs` | 4 |
 | Install plans | `install.rs` | 8 |
 | Status/doctor | `status.rs` | 2 |
@@ -65,13 +65,13 @@ the integration test suite, so field drift breaks CI.
 | Deterministic routing | `route.rs` | 5 |
 | Knowledge search | `search.rs` | 4 |
 | Injection scan | `scan.rs` | 9 |
-| Lockfile verification | `verify.rs` | 3 |
+| Lockfile verification | `verify.rs` | 7 |
 | Third-party notice | `notice.rs` | 4 |
 | Contract validation | `validate.rs` | 2 |
 | Metrics | `metrics.rs` | 2 |
 | CLI end-to-end | `tests/cli.rs` | 10 |
 
-Total: **98 tests** (88 unit + 10 integration).
+Total: **106 tests** (95 unit + 11 integration).
 
 ## Operating checklist
 
