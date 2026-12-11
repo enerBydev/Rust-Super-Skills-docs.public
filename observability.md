@@ -55,8 +55,9 @@ the integration test suite, so field drift breaks CI.
 | Config registry | `config.rs` | 5 |
 | Project discovery | `project.rs` | 2 |
 | Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 22 |
-| Index determinism | `index.rs` | 4 |
+| Index determinism | `index.rs` | 5 |
 | Install plans | `install.rs` | 11 |
+| Skill generator | `new_skill.rs` | 6 |
 | Status/doctor | `status.rs` | 2 |
 | Feedback | `feedback.rs` | 2 |
 | Evals | `eval.rs` | 5 |
@@ -71,7 +72,7 @@ the integration test suite, so field drift breaks CI.
 | Metrics | `metrics.rs` | 2 |
 | CLI end-to-end | `tests/cli.rs` | 10 |
 
-Total: **112 tests** (100 unit + 12 integration).
+Total: **125 tests** (107 unit + 18 integration).
 
 ## Operating checklist
 

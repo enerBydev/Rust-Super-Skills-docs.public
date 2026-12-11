@@ -84,8 +84,9 @@ covered by their module tests.
 | `src/frontmatter.rs` | code | Dependency-free YAML-subset parser for skill metadata | 4 unit tests |
 | `src/validate.rs` | code | Contract checks: sources, skills, line budget, router, adapters, evals | 2 unit tests + real-pack integration |
 | `src/fetch.rs` | code | Ingestion (raw-git/http/crates-api), retries, sparse checkout, prune, normalized crates.io payloads, atomic staging, hashing, lockfile | 22 unit tests (fake HTTP, local git, retry, sparse, prune, normalization) |
-| `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt` (license column), tree stats | 4 unit tests + `index --check` |
+| `src/index.rs` | code | Deterministic `INDEX.md`/`llms.txt`/per-domain `SUMMARY.md` (license column), tree stats | 5 unit tests + `index --check` |
 | `src/install.rs` | code | Targets, portable + native trees, manifest, CLI copy, bundle budget, write/check/force | 11 unit tests + install integration |
+| `src/new_skill.rs` | code | `new-skill` scaffold: skill, router entry, golden case, rollback, EOL preservation | 6 unit tests + CLI e2e |
 | `src/status.rs` | code | Freshness report and doctor checks | 2 unit tests + `status --json` integration |
 | `src/feedback.rs` | code | JSONL feedback append with kind/message validation | 2 unit tests + feedback integration |
 | `src/eval.rs` | code | Golden-case execution (expectation guard) and snapshot term search | 5 unit tests + real-pack eval |
@@ -119,7 +120,7 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 100 unit + 12 integration tests |
+| `cargo test --workspace` | 107 unit + 18 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack verify` | snapshot files match the lockfile hashes |

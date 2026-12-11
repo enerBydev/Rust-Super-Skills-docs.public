@@ -88,6 +88,14 @@ example `git show HEAD:.ruststack/lock.json`). A change of compatibility line
 (`0.7 → 0.8`, `1.x → 2.x`) is drift; patch bumps are not. `--fail-on-drift`
 exits `1`, which the sync workflow turns into a GitHub issue.
 
+### `new-skill <name> [--domain <domain>]`
+
+Scaffolds `skills/<name>/SKILL.md`, appends the skill to the router's `related`
+list and adds a routing case to `evals/golden.toml`. `name` is a slug (at least
+one alphanumeric, no leading/trailing `-`, no `--`); `--domain` defaults to
+`core` and must be a skill domain (not `meta`). Refuses duplicates and rolls
+back on write errors. The generated description is an actionable TODO.
+
 ### `search <query> [--domain <d>] [--source <id>] [--limit N]`
 
 Case-insensitive full-text search over `references/`, with optional domain and
