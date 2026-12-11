@@ -79,7 +79,7 @@ covered by their module tests.
 | `src/lib.rs` | code | Module map and crate-level pipeline documentation | `cargo doc -p ruststack` |
 | `src/main.rs` | code | CLI wiring, tracing init, metrics lifecycle, exit codes | `tests/cli.rs` |
 | `src/cli.rs` | code | Clap command/flag contract | `ruststack --help`; docs/reference/cli.md |
-| `src/config.rs` | code | `sources.toml` schema, defaults, per-source size override, bundle budget, semantic validation | 5 unit tests |
+| `src/config.rs` | code | `sources.toml` schema, defaults, per-source size override, bundle budget, semantic validation | 6 unit tests |
 | `src/project.rs` | code | Pack discovery and per-source size lookup | 2 unit tests |
 | `src/frontmatter.rs` | code | Dependency-free YAML-subset parser for skill metadata | 4 unit tests |
 | `src/validate.rs` | code | Contract checks: sources, skills, line budget, router, adapters, evals | 2 unit tests + real-pack integration |
@@ -120,7 +120,7 @@ covered by their module tests.
 |---|---|
 | `cargo fmt --all -- --check` | formatting contract |
 | `cargo clippy --workspace --all-targets -- -D warnings` | lint-clean code |
-| `cargo test --workspace` | 107 unit + 18 integration tests |
+| `cargo test --workspace` | 111 unit + 18 integration tests |
 | `ruststack validate` | sources, skills, router, adapters, evals are coherent |
 | `ruststack index --check` | generated manifests match the snapshot |
 | `ruststack verify` | snapshot files match the lockfile hashes |

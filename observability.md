@@ -52,9 +52,9 @@ the integration test suite, so field drift breaks CI.
 | Layer | Where | Count |
 |---|---|---|
 | Frontmatter parser | `frontmatter.rs` | 4 |
-| Config registry | `config.rs` | 5 |
+| Config registry | `config.rs` | 6 |
 | Project discovery | `project.rs` | 2 |
-| Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 22 |
+| Ingestion (fake HTTP, local git, retry) | `fetch.rs` | 25 |
 | Index determinism | `index.rs` | 5 |
 | Install plans | `install.rs` | 11 |
 | Skill generator | `new_skill.rs` | 6 |
@@ -72,7 +72,7 @@ the integration test suite, so field drift breaks CI.
 | Metrics | `metrics.rs` | 2 |
 | CLI end-to-end | `tests/cli.rs` | 10 |
 
-Total: **125 tests** (107 unit + 18 integration).
+Total: **129 tests** (111 unit + 18 integration).
 
 ## Operating checklist
 
